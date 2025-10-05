@@ -1,0 +1,15 @@
+﻿@page
+@model LogoutModel 
+
+@{
+    ViewData["Title"] = "Log Out";
+}
+
+<h2>Log Out</h2>
+<p>Are you sure you want to log out?</p>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-primary">Log Out</button>
+    <a href="/" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MYFIRST WEB TESTER</title>
+
+    <!-- Bootstrap & Site CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ITELECTPROJECT202.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-page="/Index">ITELECTPROJECT</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav" aria-controls="navbarNav"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <style>
+                    .navbar-nav .nav-link {
+                        position: relative;
+                        color: #333;
+                        font-weight: 500;
+                        transition: color 0.3s ease;
+                    }
+
+                        /* Change color on hover */
+                        .navbar-nav .nav-link:hover {
+                            color: #0d6efd; /* Bootstrap blue */
+                        }
+
+                        /* Add an underline effect */
+                        .navbar-nav .nav-link::after {
+                            content: '';
+                            position: absolute;
+                            left: 0;
+                            bottom: -4px;
+                            width: 0%;
+                            height: 2px;
+                            background-color: #0d6efd;
+                            transition: width 0.3s ease;
+                        }
+
+                        .navbar-nav .nav-link:hover::after {
+                            width: 100%;
+                        }
+                </style>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+
+                    <!-- LEFT SIDE LINKS -->
+                    <ul class="navbar-nav me-auto">
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Privacy">Privacy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Feedback">Feedback</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Help">Help</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/About">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Inventory/Index">Inventory</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- RIGHT SIDE BUTTONS -->
+                    <ul class="navbar-nav ms-auto">
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-sm" style="background-color: #8D5524; border-color: #8D5524; color: #FFFFFF;" asp-page="/Login">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-light-gray me-2" asp-page="/Login">Log In</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-dark-gray" asp-page="/Signup">Sign Up</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-top footer text-muted py-3 mt-auto">
+        <div class="container text-center">
+            &copy; 2025 - ITELECTPROJECT202 -
+            <a asp-area="" asp-page="/Privacy" class="text-decoration-none">Privacy</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
