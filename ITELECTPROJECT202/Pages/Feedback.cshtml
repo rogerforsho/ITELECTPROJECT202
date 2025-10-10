@@ -4,183 +4,116 @@
     ViewData["Title"] = "Feedback Form";
 }
 
+<!-- Main Section -->
+<div class="d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #2B2D42 0%, #8D5524 100%); min-height: 100vh; background-size: cover; background-position: center;">
+    <div class="container py-5">
+        <div class="card shadow-lg border-0 rounded-4 mx-auto animate__animated animate__fadeIn" style="max-width: 600px; background-color: #F9F9F9;">
+            <div class="card-body p-5">
+                <h2 class="card-title text-center fw-bold mb-4" style="color: #1A1A2E; font-size: 2.2rem;">Feedback Form</h2>
+
+                @if (Model.IsSubmitted)
+                {
+                    <div class="alert alert-success border-0 rounded-3 mb-4" style="background-color: #D1FAE5; color: #065F46;">
+                        <h4 class="fw-medium mb-3">Submission Successful</h4>
+                        <p>@Model.Message</p>
+                        <hr style="border-color: #34D399;">
+                        <dl class="row mb-4">
+                            <dt class="col-sm-4 fw-medium" style="color: #2C3E50; border-bottom: 1px solid #E0E0E0; padding-bottom: 8px;">Email</dt>
+                            <dd class="col-sm-8" style="color: #2C3E50; border-bottom: 1px solid #E0E0E0; padding-bottom: 8px;">@Model.FeedbackForm.Email</dd>
+
+                            <dt class="col-sm-4 fw-medium" style="color: #2C3E50; border-bottom: 1px solid #E0E0E0; padding-bottom: 8px;">Address</dt>
+                            <dd class="col-sm-8" style="color: #2C3E50; border-bottom: 1px solid #E0E0E0; padding-bottom: 8px;">@Model.FeedbackForm.Address</dd>
+
+                            <dt class="col-sm-4 fw-medium" style="color: #2C3E50; border-bottom: 1px solid #E0E0E0; padding-bottom: 8px;">Department</dt>
+                            <dd class="col-sm-8" style="color: #2C3E50; border-bottom: 1px solid #E0E0E0; padding-bottom: 8px;">@Model.FeedbackForm.Department</dd>
+
+                            <dt class="col-sm-4 fw-medium" style="color: #2C3E50; border-bottom: 1px solid #E0E0E0; padding-bottom: 8px;">Concern/Issues</dt>
+                            <dd class="col-sm-8" style="color: #2C3E50; border-bottom: 1px solid #E0E0E0; padding-bottom: 8px;">@Model.FeedbackForm.Concern</dd>
+                        </dl>
+                        <div class="text-center">
+                            <a asp-page="/Index" class="btn btn-lg" style="background-color: #20C997; border-color: #20C997; color: #FFFFFF; transition: transform 0.2s;" title="Return to home">
+                                <i class="bi bi-house"></i> Back to Home
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4 text-center"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="FeedbackForm.Email" class="form-label fw-medium" style="color: #2C3E50;"></label>
+                            <input asp-for="FeedbackForm.Email" class="form-control form-control-lg rounded-3" placeholder="Enter your email" />
+                            <span asp-validation-for="FeedbackForm.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="FeedbackForm.Address" class="form-label fw-medium" style="color: #2C3E50;"></label>
+                            <input asp-for="FeedbackForm.Address" class="form-control form-control-lg rounded-3" placeholder="Enter your address" />
+                            <span asp-validation-for="FeedbackForm.Address" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="FeedbackForm.Department" class="form-label fw-medium" style="color: #2C3E50;"></label>
+                            <select asp-for="FeedbackForm.Department" class="form-control form-control-lg rounded-3" style="background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232C3E50%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 1rem;">
+                                <option value="">-- Select Department --</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Bioms">Bioms</option>
+                                <option value="ICS inc.">ICS inc.</option>
+                                <option value="Tokyo wasata">Tokyo wasata</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Support">Support</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="FeedbackForm.Department" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="FeedbackForm.Concern" class="form-label fw-medium" style="color: #2C3E50;"></label>
+                            <textarea asp-for="FeedbackForm.Concern" class="form-control form-control-lg rounded-3" rows="5" placeholder="Describe your concern or issue"></textarea>
+                            <span asp-validation-for="FeedbackForm.Concern" class="text-danger"></span>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-lg" style="background-color: #20C997; border-color: #20C997; color: #FFFFFF; transition: transform 0.2s;" title="Submit feedback">
+                                <i class="bi bi-send"></i> Submit
+                            </button>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
 <style>
-    .form-container {
-        max-width: 600px;
-        margin: 2rem auto;
-        padding: 2rem;
-        border: none;
-        border-radius: 12px;
-        background: linear-gradient(145deg, #e2e8f0, #d1d5db);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 6px 6px rgba(0, 0, 0, 0.15);
-        transition: transform 0.3s ease;
+    .btn:hover {
+        transform: scale(1.05);
     }
 
-        .form-container:hover {
-            transform: translateY(-5px);
-        }
-
-    .form-title {
-        text-align: center;
-        margin-bottom: 1.5rem;
-        font-size: 2rem;
-        color: #111827;
-        font-weight: 700;
-        letter-spacing: -0.025em;
+    .animate__fadeIn {
+        animation-duration: 0.4s;
     }
 
-    .form-group {
-        margin-bottom: 1.5rem;
+    .form-control:focus {
+        border-color: #20C997;
+        box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.2);
     }
 
-    .control-label {
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #1f2937;
+    .alert-success hr {
+        border-color: #34D399;
+    }
+
+    dl.row dt, dl.row dd {
         margin-bottom: 0.5rem;
-        display: block;
-    }
-
-    .form-control {
-        width: 100%;
-        padding: 0.75rem;
-        border: 1px solid #9ca3af;
-        border-radius: 8px;
-        font-size: 1rem;
-        color: #1f2937;
-        background-color: #f3f4f6;
-        transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-        .form-control:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-        }
-
-    select.form-control {
-        appearance: none;
-        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-        background-repeat: no-repeat;
-        background-position: right 0.75rem center;
-        background-size: 1rem;
-    }
-
-    textarea.form-control {
-        resize: vertical;
-        min-height: 120px;
-    }
-
-    .validation-summary-errors {
-        color: #dc2626;
-        font-weight: 600;
-        margin-bottom: 1rem;
-        font-size: 0.9rem;
-    }
-
-    .field-validation-error {
-        color: #dc2626;
-        font-size: 0.85rem;
-        margin-top: 0.25rem;
-        display: block;
-    }
-
-    .btn-primary {
-        background-color: #2563eb;
-        border: none;
-        padding: 0.75rem 1.5rem;
-        border-radius: 8px;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #fff;
-        cursor: pointer;
-        transition: background-color 0.3s ease, transform 0.2s ease;
-        display: inline-block;
-        text-align: center;
-    }
-
-        .btn-primary:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-2px);
-        }
-
-    .alert-success {
-        background-color: #d1fae5;
-        border: 1px solid #34d399;
-        border-radius: 8px;
-        padding: 1.5rem;
-        color: #065f46;
-        margin-bottom: 1.5rem;
-    }
-
-    hr {
-        border: 0;
-        height: 1px;
-        background: #9ca3af;
-        margin: 1.5rem 0;
     }
 </style>
-
-<div class="form-container">
-    <h1 class="form-title">Feedback Form</h1>
-    <hr />
-
-    @if (Model.IsSubmitted)
-    {
-        <div class="alert alert-success" role="alert">
-            @Model.Message
-            <br /><br />
-            <h4>Submitted Details</h4>
-            <p><strong>Email:</strong> @Model.FeedbackForm.Email</p>
-            <p><strong>Address:</strong> @Model.FeedbackForm.Address</p>
-            <p><strong>Department:</strong> @Model.FeedbackForm.Department</p>
-            <p><strong>Concern/Issues:</strong> @Model.FeedbackForm.Concern</p>
-            <hr />
-            <a asp-page="/Index" class="btn btn-primary">Back to Home</a>
-        </div>
-    }
-    else
-    {
-        <form method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="FeedbackForm.Email" class="control-label"></label>
-                <input asp-for="FeedbackForm.Email" class="form-control" />
-                <span asp-validation-for="FeedbackForm.Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="FeedbackForm.Address" class="control-label"></label>
-                <input asp-for="FeedbackForm.Address" class="form-control" />
-                <span asp-validation-for="FeedbackForm.Address" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="FeedbackForm.Department" class="control-label"></label>
-                <select asp-for="FeedbackForm.Department" class="form-control">
-                    <option value="">-- Select Department --</option>
-                    <option value="Sales">Sales</option>
-                    <option value="Bioms">Bioms</option>
-                    <option value="ICS inc.">ICS inc.</option>
-                    <option value="Tokyo wasata">Tokyo wasata</option>
-                    <option value="Marketing">Marketing</option>
-                    <option value="Support">Support</option>
-                    <option value="Other">Other</option>
-                </select>
-                <span asp-validation-for="FeedbackForm.Department" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="FeedbackForm.Concern" class="control-label"></label>
-                <textarea asp-for="FeedbackForm.Concern" class="form-control" rows="5"></textarea>
-                <span asp-validation-for="FeedbackForm.Concern" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Submit" class="btn btn-primary" />
-            </div>
-        </form>
-    }
-</div>
 
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 }
