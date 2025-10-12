@@ -4,187 +4,97 @@
     ViewData["Title"] = "Sign Up";
 }
 
-<style>
-    .form-container {
-        max-width: 600px;
-        margin: 2rem auto;
-        padding: 2rem;
-        border: none;
-        border-radius: 12px;
-        background: linear-gradient(145deg, #e2e8f0, #d1d5db);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 6px 6px rgba(0, 0, 0, 0.15);
-        transition: transform 0.3s ease;
-    }
+<!-- Main Section -->
+<div class="d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #2B2D42 0%, #8D5524 100%); min-height: 100vh; background-size: cover; background-position: center;">
+    <div class="container py-5">
+        <div class="card shadow-lg border-0 rounded-4 mx-auto animate__animated animate__fadeIn" style="max-width: 600px; background-color: #F9F9F9;">
+            <div class="card-body p-5">
+                <h2 class="card-title text-center fw-bold mb-4" style="color: #1A1A2E; font-size: 2.2rem;">Sign Up</h2>
 
-        .form-container:hover {
-            transform: translateY(-5px);
-        }
+                @if (Model.IsSubmitted)
+                {
+                    <div class="alert alert-success border-0 rounded-3 mb-4" style="background-color: #D1FAE5; color: #065F46; border: 1px solid #34D399;">
+                        <h4 class="fw-medium mb-3">Registration Successful</h4>
+                        <p>@Model.Message</p>
+                        <div class="text-center">
+                            <a asp-page="/Login" class="btn btn-lg" style="background-color: #20C997; border-color: #20C997; color: #FFFFFF; transition: transform 0.2s;" title="Go to login">
+                                <i class="bi bi-box-arrow-in-right"></i> Go to Login
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger border-0 rounded-3 mb-4" style="background-color: #FEE2E2; color: #991B1B; border: 1px solid #F87171;">
+                            @Model.ErrorMessage
+                        </div>
+                    }
 
-    .form-title {
-        text-align: center;
-        margin-bottom: 1.5rem;
-        font-size: 2rem;
-        color: #111827;
-        font-weight: 700;
-        letter-spacing: -0.025em;
-    }
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4 text-center"></div>
 
-    .form-group {
-        margin-bottom: 1.5rem;
-    }
+                        <div class="mb-4">
+                            <label asp-for="SignupForm.Email" class="form-label fw-medium" style="color: #2C3E50;"></label>
+                            <input asp-for="SignupForm.Email" class="form-control form-control-lg rounded-3" placeholder="Enter your email" />
+                            <span asp-validation-for="SignupForm.Email" class="text-danger"></span>
+                        </div>
 
-    .control-label {
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #1f2937;
-        margin-bottom: 0.5rem;
-        display: block;
-    }
+                        <div class="mb-4">
+                            <label asp-for="SignupForm.Password" class="form-label fw-medium" style="color: #2C3E50;"></label>
+                            <input asp-for="SignupForm.Password" class="form-control form-control-lg rounded-3" type="password" placeholder="Enter your password" />
+                            <span asp-validation-for="SignupForm.Password" class="text-danger"></span>
+                        </div>
 
-    .form-control {
-        width: 100%;
-        padding: 0.75rem;
-        border: 1px solid #9ca3af;
-        border-radius: 8px;
-        font-size: 1rem;
-        color: #1f2937;
-        background-color: #f3f4f6;
-        transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
+                        <div class="mb-4">
+                            <label asp-for="SignupForm.ConfirmPassword" class="form-label fw-medium" style="color: #2C3E50;"></label>
+                            <input asp-for="SignupForm.ConfirmPassword" class="form-control form-control-lg rounded-3" type="password" placeholder="Confirm your password" />
+                            <span asp-validation-for="SignupForm.ConfirmPassword" class="text-danger"></span>
+                        </div>
 
-        .form-control:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-        }
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-lg" style="background-color: #20C997; border-color: #20C997; color: #FFFFFF; transition: transform 0.2s;" title="Sign up">
+                                <i class="bi bi-person-plus"></i> Sign Up
+                            </button>
+                        </div>
+                    </form>
 
-    .validation-summary-errors {
-        color: #dc2626;
-        font-weight: 600;
-        margin-bottom: 1rem;
-        font-size: 0.9rem;
-    }
-
-    .field-validation-error {
-        color: #dc2626;
-        font-size: 0.85rem;
-        margin-top: 0.25rem;
-        display: block;
-    }
-
-    .btn-primary {
-        background-color: #2563eb;
-        border: none;
-        padding: 0.75rem 1.5rem;
-        border-radius: 8px;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #fff;
-        cursor: pointer;
-        transition: background-color 0.3s ease, transform 0.2s ease;
-        display: inline-block;
-        text-align: center;
-        width: 100%;
-    }
-
-        .btn-primary:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-2px);
-        }
-
-    .alert-success {
-        background-color: #d1fae5;
-        border: 1px solid #34d399;
-        border-radius: 8px;
-        padding: 1.5rem;
-        color: #065f46;
-        margin-bottom: 1.5rem;
-    }
-
-    .alert-danger {
-        background-color: #fee2e2;
-        border: 1px solid #f87171;
-        border-radius: 8px;
-        padding: 1.5rem;
-        color: #991b1b;
-        margin-bottom: 1.5rem;
-    }
-
-    hr {
-        border: 0;
-        height: 1px;
-        background: #9ca3af;
-        margin: 1.5rem 0;
-    }
-
-    .login-link {
-        text-align: center;
-        margin-top: 1rem;
-        font-size: 0.9rem;
-        color: #1f2937;
-    }
-
-        .login-link a {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-            .login-link a:hover {
-                text-decoration: underline;
-            }
-</style>
-
-<div class="form-container">
-    <h1 class="form-title">Sign Up</h1>
-    <hr />
-
-    @if (Model.IsSubmitted)
-    {
-        <div class="alert alert-success" role="alert">
-            @Model.Message
-            <br /><br />
-            <a asp-page="/Login" class="btn btn-primary">Go to Login</a>
+                    <div class="text-center mt-4">
+                        <p style="color: #2C3E50; font-size: 0.9rem;">
+                            Already have an account?
+                            <a asp-page="/Login" style="color: #20C997; text-decoration: none; font-weight: 500;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Login here</a>
+                        </p>
+                    </div>
+                }
+            </div>
         </div>
-    }
-    else
-    {
-        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
-        {
-            <div class="alert alert-danger" role="alert">
-                @Model.ErrorMessage
-            </div>
-        }
-
-        <form method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="SignupForm.Email" class="control-label"></label>
-                <input asp-for="SignupForm.Email" class="form-control" placeholder="Enter your email" />
-                <span asp-validation-for="SignupForm.Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="SignupForm.Password" class="control-label"></label>
-                <input asp-for="SignupForm.Password" class="form-control" type="password" placeholder="Enter your password" />
-                <span asp-validation-for="SignupForm.Password" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="SignupForm.ConfirmPassword" class="control-label"></label>
-                <input asp-for="SignupForm.ConfirmPassword" class="form-control" type="password" placeholder="Confirm your password" />
-                <span asp-validation-for="SignupForm.ConfirmPassword" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Sign Up" class="btn btn-primary" />
-            </div>
-        </form>
-        <div class="login-link">
-            <p>Already have an account? <a asp-page="/Login">Login here</a></p>
-        </div>
-    }
+    </div>
 </div>
+
+<style>
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+    .animate__fadeIn {
+        animation-duration: 0.4s;
+    }
+
+    .form-control:focus {
+        border-color: #20C997;
+        box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.2);
+    }
+
+    .alert-success hr {
+        border-color: #34D399;
+    }
+</style>
 
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 }

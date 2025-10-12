@@ -43,27 +43,7 @@ namespace ITELECTPROJECT202.Pages.Inventory
         }
 
         
-        /// Handles POST requests to update an inventory item with transaction support.
-        /// 
-        /// Transaction Flow:
-        /// 1. Begins a database transaction
-        /// 2. Attempts to update the inventory item
-        /// 3. Commits the transaction if successful
-        /// 4. Rolls back if any error occurs
-        /// 
-        /// Concurrency handling:
-        /// - Checks for concurrent updates using EF Core's concurrency tokens
-        /// - Rolls back transaction if concurrency conflict is detected
-        /// 
-        /// Error Handling:
-        /// - Automatically rolls back on any exception
-        /// - Handles DbUpdateConcurrencyException separately for concurrency conflicts
-        /// </summary>
-        /// <returns>
-        /// - RedirectToPage("./Index") on successful update
-        /// - Page() if model validation fails
-        /// - NotFound() if item no longer exists
-        /// </returns>
+        
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)

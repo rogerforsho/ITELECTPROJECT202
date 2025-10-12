@@ -3,7 +3,6 @@ using ITELECTPROJECT202.Models;
 
 namespace ITELECTPROJECT202.Data
 {
-    // DB context para sa system Inventory
     //  This context handles the connection and data operations for inventory-related entities.
     public class InventoryDbContext : DbContext
     {
@@ -18,7 +17,7 @@ namespace ITELECTPROJECT202.Data
      
         public DbSet<InventoryItem> InventoryItems { get; set; }
 
-        /// Configures the model relationships and table mappings.
+   
         /// This method is called when the model is being built.
         /// <param name="modelBuilder">The builder being used to construct the model.</param>
         protected override void OnModelCreating(ModelBuilder modelBuilder)

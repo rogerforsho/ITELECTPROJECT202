@@ -5,34 +5,21 @@ using MySql.Data.MySqlClient;
 
 namespace ITELECTPROJECT202.Pages
 {
-    /// <summary>
-    /// PageModel for handling feedback form submissions.
-    /// This class manages direct database operations with MySQL for storing feedback.
-    /// </summary>
+
     public class FeedbackModel : PageModel
     {
-        /// <summary>
-        /// Gets or sets the feedback form data model.
-        /// This property is bound to the form data in the page.
-        /// </summary>
+   
+
         [BindProperty]
         public FeedbackFormModel FeedbackForm { get; set; } = new FeedbackFormModel();
 
-        /// <summary>
-        /// Gets or sets the message to display to the user.
-        /// Used for success/error notifications.
-        /// </summary>
+
         public string? Message { get; set; }
 
-        /// <summary>
-        /// Gets or sets a value indicating whether the form was submitted.
-        /// Used to control the display of success/error messages.
-        /// </summary>
+        
         public bool IsSubmitted { get; set; }
 
-        /// <summary>
-        /// Handles GET requests to initialize the feedback form.
-        /// </summary>
+
         public void OnGet()
         {
             FeedbackForm = new FeedbackFormModel();
@@ -40,11 +27,7 @@ namespace ITELECTPROJECT202.Pages
             Message = null;
         }
 
-        /// <summary>
-        /// Handles POST requests to submit feedback to the database.
-        /// Uses direct MySQL connection to store feedback data.
-        /// </summary>
-        /// <returns>The page result after processing the submission.</returns>
+     
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
